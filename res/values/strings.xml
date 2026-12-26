@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">谱面点击器</string>
+    <string name="service_name">谱面点击器</string>
+    <string name="accessibility_description">用于在 Phigros 中读取谱面并注入点击、滑动和长按手势。本服务不会读取窗口内容。</string>
+</resources>
