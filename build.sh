@@ -16,7 +16,7 @@ if [ -z "$SDK" ] || [ ! -d "$SDK" ]; then
   exit 1
 fi
 
-ANDROID_JAR="$SDK/platforms/android-28/android.jar"
+ANDROID_JAR="$SDK/platforms/android-34/android.jar"
 if [ ! -f "$ANDROID_JAR" ]; then
   echo "缺少 $ANDROID_JAR。请先执行: sdkmanager \"platforms;android-34\"" >&2
   exit 1
@@ -70,7 +70,7 @@ find src "$BUILD/gen" -name '*.java' > "$BUILD/sources.txt"
 javac --release 8 -encoding UTF-8 -d "$BUILD/classes" -classpath "$ANDROID_JAR" @"$BUILD/sources.txt"
 
 mapfile -t CLASS_FILES < <(find "$BUILD/classes" -name '*.class' | sort)
-"$BT_DIR/dx" --dex --no-strict --output "$BUILD/dex/classes.dex" "${CLASS_FILES[@]}"
+"$BT_DIR/d8" --lib "$ANDROID_JAR" --min-api 26 --output "$BUILD/dex" "${CLASS_FILES[@]}"
 
 cp "$BUILD/unsigned.apk" "$BUILD/unsigned-dex.apk"
 (cd "$BUILD/dex" && zip -q -u ../unsigned-dex.apk classes.dex)
