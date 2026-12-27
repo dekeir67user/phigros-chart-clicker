@@ -81,6 +81,10 @@ cp "$BUILD/unsigned.apk" "$BUILD/unsigned-dex.apk"
 "$ZIPALIGN" -f -p 4 "$BUILD/unsigned-dex.apk" "$BUILD/aligned.apk"
 
 KEYSTORE="${KEYSTORE:-keystore/debug.jks}"
+if [ -n "${KEYSTORE_JKS:-}" ] && [ ! -f "$KEYSTORE" ]; then
+  mkdir -p "$(dirname "$KEYSTORE")"
+  echo "$KEYSTORE_JKS" | base64 -d > "$KEYSTORE"
+fi
 KEY_ALIAS="${KEY_ALIAS:-debug}"
 STORE_PASS="${STORE_PASS:-android}"
 KEY_PASS="${KEY_PASS:-android}"

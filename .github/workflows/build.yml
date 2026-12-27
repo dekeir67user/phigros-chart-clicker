@@ -32,6 +32,7 @@ jobs:
       - name: Build APK
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
+          KEYSTORE_JKS: ${{ secrets.KEYSTORE_JKS }}
         run: bash build.sh
 
       - name: Upload APK
